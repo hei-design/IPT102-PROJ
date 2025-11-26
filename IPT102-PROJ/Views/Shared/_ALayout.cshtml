@@ -1,0 +1,90 @@
+﻿@{
+    var activeTab = ViewContext.RouteData.Values["action"].ToString();
+    ViewBag.Title = ViewData["Title"] ?? "Admin Dashboard"; 
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <!-- External CSS Links (using direct CDN links) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" xintegrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" />
+
+       
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-icon-placeholder">
+                    <!-- Note: Image link is hardcoded, replace /images/rip.jpg with a valid path or placeholder -->
+                    <img src="https://placehold.co/50x50/3498db/ffffff?text=AD"
+                         alt="Profile Picture"
+                         style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+                         onerror="this.onerror=null;this.src='https://placehold.co/50x50/3498db/ffffff?text=AD';" />
+                </div>
+                <div>
+                    <strong>Welcome,</strong>
+                    <br />
+                    <small>Admin Name!</small>
+                </div>
+            </div>
+
+            <!-- Dashboard Link -->
+            <a href="@Url.Action("A_dashboard", "Admin")" class="sidebar-nav-item @(activeTab == "A_dashboard" ? "active" : "")">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+
+            <!-- Members Link -->
+            <a href="@Url.Action("Members", "Admin")" class="sidebar-nav-item @(activeTab == "Members" ? "active" : "")">
+                <i class="fas fa-users"></i> Members
+            </a>
+
+            <!-- Admin List Link -->
+            <a href="@Url.Action("AdminList", "Admin")" class="sidebar-nav-item @(activeTab == "AdminList" ? "active" : "")">
+                <i class="fas fa-user-tie"></i> Admin
+            </a>
+
+            <!-- Analytics Link -->
+            <a href="@Url.Action("Analytics", "Admin")" class="sidebar-nav-item @(activeTab == "Analytics" ? "active" : "")">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+
+            <!-- Settings Link -->
+            <a href="@Url.Action("Settings", "Admin")" class="sidebar-nav-item @(activeTab == "Settings" ? "active" : "")">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+
+            <!-- About Link -->
+            <a href="@Url.Action("About", "Admin")" class="sidebar-nav-item @(activeTab == "About" ? "active" : "")">
+                <i class="fas fa-info-circle"></i> About
+            </a>
+
+            <!-- Help Link -->
+            <a href="@Url.Action("Help", "Admin")" class="sidebar-nav-item @(activeTab == "Help" ? "active" : "")">
+                <i class="fas fa-question-circle"></i> Help
+            </a>
+
+            <!-- Logout Link -->
+            <a href="@Url.Action("Index", "Home")" class="sidebar-nav-item logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+
+        <main role="main" class="admin-main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- External Script Links (using direct CDN links) -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" xintegrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" xintegrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" xintegrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

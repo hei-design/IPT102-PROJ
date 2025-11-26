@@ -1,0 +1,112 @@
+﻿
+@{
+    ViewBag.Title = "Settings";
+    Layout = "~/Views/Shared/_ALayout.cshtml";
+}
+
+
+<div class="settings-page">
+    <div class="settings-header">
+        <h2>Settings Export Attendance Logs</h2>
+        <div class="date-selection-group">
+            <label for="date-input">Select Date</label>
+            <!-- Added ID for JavaScript access and changed class name for clarity -->
+            <input type="date" id="date-input" class="date-input" />
+            <a href="#" class="action-btn export-btn-settings">Export</a>
+        </div>
+    </div>
+
+    <div class="log-display-card">
+        <div class="log-display-header">
+            <!-- Added ID for displaying the selected date -->
+            <div class="log-display-title" id="log-date-title">Attendance Log for Month day, year</div>
+            <!-- Added ID for displaying the current time and date -->
+            <div class="log-display-time" id="realtime-display">Exported on: 00:00 AM/PM mm/dd/yy</div>
+        </div>
+
+        <table class="settings-table">
+            <thead>
+                <tr>
+                    <th>no.</th>
+                    <th>Full Name</th>
+                    <th>Position</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Total Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>00</td>
+                    <td>LN, FN, MI</td>
+                    <td>Position</td>
+                    <td>--</td>
+                    <td>--</td>
+                    <td>--</td>
+                </tr>
+                @* More rows would go here *@
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('date-input');
+        const logDateTitle = document.getElementById('log-date-title');
+        const realtimeDisplay = document.getElementById('realtime-display');
+
+        // Current Date/Time Display (Exported on: 00:00 AM/PM mm/dd/yy) ---
+        function updateRealtimeDisplay() {
+            const now = new Date();
+
+            // Format time: HH:MM AM/PM
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: true };
+            const timeString = now.toLocaleTimeString('en-US', timeOptions);
+
+            // Format date: mm/dd/yy
+            const dateOptions = { year: '2-digit', month: '2-digit', day: '2-digit' };
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+
+            // Prepend "Exported on: " to the dynamic time/date string
+            realtimeDisplay.textContent = `Exported on: ${timeString} ${dateString}`;
+        }
+
+        // Initial call and set interval for real-time update
+        updateRealtimeDisplay();
+        setInterval(updateRealtimeDisplay, 1000);
+
+        // Selected Date Display (Attendance Log for Month day, year) ---
+
+        function updateLogTitle(dateString) {
+            let date;
+
+            if (dateString) {
+                // If a date is provided (from input change)
+                date = new Date(dateString);
+            } else {
+                // Set initial date to today if no date is selected yet
+                date = new Date();
+            }
+
+            // Format the date as "Month day, year"
+            const titleOptions = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            const formattedDate = date.toLocaleDateString('en-US', titleOptions);
+
+            logDateTitle.textContent = `Attendance Log for ${formattedDate}`;
+        }
+
+        // Listener to update the title whenever the date input changes
+        dateInput.addEventListener('change', (event) => {
+            updateLogTitle(event.target.value);
+        });
+
+        // Set the initial date to today for the title
+        updateLogTitle();
+    });
+</script>
+

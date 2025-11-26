@@ -1,0 +1,60 @@
+﻿
+@{
+    ViewBag.Title = "Analytics";
+    Layout = "~/Views/Shared/_ALayout.cshtml";
+}
+
+
+<div class="analytics-page">
+    <div class="page-header">
+        <h2>Analytics</h2>
+        <input type="text" class="search-bar-input" placeholder="Search a name" />
+        <div class="analytics-header-controls">
+            <select>
+                <option>Week</option>
+                <option>Month</option>
+                <option>Year</option>
+            </select>
+            <a href="#" class="action-btn btn-generate-report">Generate Report</a>
+        </div>
+    </div>
+
+    <div class="content-card" style="padding: 0;">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>no.</th>
+                    <th>Full Name</th>
+                    <th>Position</th>
+                    <th>Avg Time In</th>
+                    <th>Avg Time out</th>
+                    <th>Total Time</th>
+                    <th>Consistency</th>
+                    <th>Rank</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>LN, FN, MI</td>
+                    <td>Position</td>
+                    <td>9 am</td>
+                    <td>10 am</td>
+                    <td>0 hr</td>
+                    <td>0%</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>LN, FN, MI</td>
+                    <td>Position</td>
+                    <td>--</td>
+                    <td>--</td>
+                    <td>--</td>
+                    <td>--</td>
+                    <td>2</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

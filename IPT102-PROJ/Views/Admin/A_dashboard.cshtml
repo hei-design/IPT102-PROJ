@@ -1,0 +1,138 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_ALayout.cshtml";
+}
+
+
+<style>
+    .legend {
+        display: flex;
+        gap: 15px;
+        font-size: 0.9em;
+    }
+
+    .legend-item::before {
+        content: '•';
+        font-size: 1.5em;
+        margin-right: 5px;
+    }
+
+    .card-header-with-date {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .card-header-with-date h3 {
+            margin: 0;
+        }
+
+    .current-date-display {
+        font-size: 0.9em;
+        color: #555;
+        font-weight: normal;
+    }
+</style>
+
+<div class="a-dashboard">
+    <div class="dashboard-header">
+        <h2>Dashboard</h2>
+        <button class="export-btn">Export Current Chart</button>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Card 1: Attendance Today -->
+        <div class="card">
+            <div class="card-header-with-date">
+                <h3>Attendance Today</h3>
+                <span id="attendance-date" class="current-date-display">-- Month Day, Year --</span>
+            </div>
+
+            <div class="attendance-chart-area">
+                <div class="donut-chart-placeholder">
+                    <div class="donut-chart-center">
+                        40%
+                    </div>
+                </div>
+                <div class="legend">
+                    <span class="legend-item logged-in">Logged In (40%)</span>
+                    <span class="legend-item logged-out">Logged Out (30%)</span>
+                    <span class="legend-item no-attendance">No Attendance (30%)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Weekly Attendance Summary -->
+        <div class="card">
+            <h3>Weekly Attendance Summary</h3>
+            <div class="bar-chart-placeholder">
+                <p>Placeholder for Weekly Bar Chart (e.g., Chart.js)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 3: Current Timed In Users -->
+    <div class="card">
+        <h3>Current Timed In Users: 20</h3>
+        <table class="timed-users-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Full Name</th>
+                    <th>Position</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>Doe, John, M</td>
+                    <td>Marketing Analyst</td>
+                    <td>08:05 AM</td>
+                    <td>--</td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>Smith, Jane, L</td>
+                    <td>Software Developer</td>
+                    <td>08:15 AM</td>
+                    <td>--</td>
+                </tr>
+                <tr>
+                    <td>03</td>
+                    <td>Gomez, Alex, K</td>
+                    <td>UX Designer</td>
+                    <td>08:30 AM</td>
+                    <td>--</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Set the current date in the header
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('attendance-date');
+
+            if (dateElement) {
+                const now = new Date();
+
+                const dateOptions = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                };
+                const formattedDate = now.toLocaleDateString('en-US', dateOptions);
+
+                dateElement.textContent = formattedDate;
+            }
+        });
+
+        // Placeholder for chart library initialization (e.g., Chart.js or D3.js)
+        // If you decide to add actual charts, this is where the logic would go.
+    </script>
+}

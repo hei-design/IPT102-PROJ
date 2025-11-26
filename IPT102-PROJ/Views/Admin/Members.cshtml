@@ -1,0 +1,217 @@
+﻿
+@{
+    ViewBag.Title = "Members";
+    Layout = "~/Views/Shared/_ALayout.cshtml";
+}
+
+
+<div class="members-page">
+    <div class="page-header">
+        <h2>Member List</h2>
+        <input type="text" class="search-bar-input" placeholder="Search a name" />
+        <div class="action-buttons">
+            <!-- Button trigger modal -->
+            <button type="button" class="action-btn btn-add" data-toggle="modal" data-target="#AddMemberModal">
+                Add Member
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="AddMemberModal" tabindex="-1" role="dialog" aria-labelledby="AddMemberModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="AddMemberModalLabel">Add Member</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form class="p-3">
+
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" placeholder="Enter full name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email address</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Enter email">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="position">Position</label>
+                                    <input type="text" class="form-control" id="position" placeholder="Enter position">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="rfid">RFID Tag</label>
+                                    <input type="text" class="form-control" id="rfid" placeholder="Scan or enter RFID tag">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profileImg">Profile Image</label>
+                                    <input type="file" class="form-control-file" id="profileImg">
+                                </div>
+
+
+                                <div class="modal-footer">
+                                    <button type="button" class="action-btn btn-add">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-card" style="padding: 0;">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>no.</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Position</th>
+                    <th>RFID Tag</th>
+                    <th>Created</th>
+                    <th>Updated</th>
+                    <th>Profile Img</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>Jane Doe</td>
+                    <td>jane@example.com</td>
+                    <td>Member</td>
+                    <td>1A2B3C</td>
+                    <td>2023-01-01</td>
+                    <td>2024-05-15</td>
+                    <td>
+                        <div class="sidebar-icon-placeholder">
+                            <img src="/images/mow1.jpg"
+                                 alt="Profile Picture"
+                                 style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />
+                        </div>
+                    </td>
+                    <td>
+                        <div class="inline-actions">
+                            <button type="button" class="inline-action-btn btn-update-inline" data-toggle="modal" data-target="#UpdateMemberModal">
+                                Update
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="UpdateMemberModal" tabindex="-1" role="dialog" aria-labelledby="UpdateMemberModalLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="UpdateMemberModalLabel">Update Member Information</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form class="p-3">
+
+                                                <div class="form-group">
+                                                    <label for="fullName">Full Name</label>
+                                                    <input type="text" class="form-control" id="fullName" placeholder="Enter full name">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="email">Email address</label>
+                                                    <input type="email" class="form-control" id="email" placeholder="Enter email">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="position">Position</label>
+                                                    <input type="text" class="form-control" id="position" placeholder="Enter position">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="rfid">RFID Tag</label>
+                                                    <input type="text" class="form-control" id="rfid" placeholder="Scan or enter RFID tag">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label for="profileImg">Profile Image</label>
+                                                    <input type="file" class="form-control-file" id="profileImg">
+                                                </div>
+
+
+                                                <div class="modal-footer">
+                                                    <button type="button" class="action-btn btn-add">Save changes</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Button trigger modal -->
+                            <button type="button" class="inline-action-btn btn-delete-inline" data-toggle="modal" data-target="#DeleteModalMember">
+                                Delete
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="DeleteModalMember" tabindex="-1" role="dialog" aria-labelledby="DeleteModalMemberLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="DeleteModalMemberLabel">Delete Member?</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="p-3">
+
+                                                <p><strong>Full Name:</strong> Text here</p>
+
+                                                <p><strong>Email:</strong> Text here</p>
+
+                                                <p><strong>Position:</strong> Text here</p>
+
+                                                <p><strong>RFID Tag:</strong> Text here</p>
+
+                                                <p><strong>Profile Img:</strong> Text here</p>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="inline-action-btn btn-delete-inline">Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>John Smith</td>
+                    <td>john@example.com</td>
+                    <td>Lead</td>
+                    <td>4D5E6F</td>
+                    <td>2023-03-10</td>
+                    <td>2024-06-01</td>
+                    <td>
+                        <div class="sidebar-icon-placeholder">
+                            <img src="/images/mow2.jpg"
+                                 alt="Profile Picture"
+                                 style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />
+                        </div>
+                    </td>
+                    <td>
+                        <div class="inline-actions">
+                            <a href="#" class="inline-action-btn btn-update-inline">Update</a>
+                            <a href="#" class="inline-action-btn btn-delete-inline">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
